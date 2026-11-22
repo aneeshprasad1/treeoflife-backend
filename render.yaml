@@ -3,7 +3,12 @@ services:
     name: treeoflife-api
     env: python
     buildCommand: pip install -r requirements.txt
+    healthCheckPath: /
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
-        value: 3.11.0 
+        value: 3.11.9
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5-mini 
